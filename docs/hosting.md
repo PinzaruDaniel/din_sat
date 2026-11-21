@@ -124,6 +124,6 @@ Dacă alegi origin-uri diferite, `VITE_API_BASE_URL` se stabilește la **build**
 
 Sesiunile sunt partajate în PostgreSQL, dar rate limiting-ul actual este încă în memoria procesului. Pentru mai multe instanțe API, adaugă și un store partajat pentru rate limiting înainte de scalare.
 
-## Următorul pas pentru un URL public
+## Publicarea frontendului pe Render
 
-Păstrează baza Neon și alege hostul API-ului, de exemplu **Heroku Basic** după confirmarea ofertei sau **Render** dacă sunt acceptabile pornirile la rece. Publică apoi interfața cu acces la `/api`, prin același origin sau cu setările de cookie și origine descrise mai sus.
+Folosește [blueprint-ul frontendului](../src/din_sat_front/render.yaml) din repository-ul `din_sat_front`. Acesta publică buildul Vite și transmite `/api/*` către API-ul deja disponibil la `dinsat-api.onrender.com`. După crearea site-ului, setează `APP_ORIGIN` în serviciul API la originea frontendului și verifică sesiunea în browser. [Pașii pentru publicarea frontendului](../src/din_sat_front/README.md#publicare-pe-render)
