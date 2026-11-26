@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { randomBytes } from "node:crypto";
+import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -63,7 +64,7 @@ if (action === "status") {
       "-l",
       join(local, "postgres.log"),
       "-o",
-      "-h 127.0.0.1 -p 55432 -k /private/tmp",
+      `-h 127.0.0.1 -p 55432 -k "${tmpdir()}"`,
       "start",
     ]);
   const password = readFileSync(passwordFile, "utf8").trim();

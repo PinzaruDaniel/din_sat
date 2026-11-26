@@ -11,7 +11,9 @@ if (
 )
   throw new Error("FRONTEND_PORT must be a valid port.");
 const apiPort = apiEnv.PORT ?? "3001";
-apiEnv.APP_ORIGIN ??= `http://localhost:${frontPort}`;
+const frontHost = process.env.FRONTEND_HOST ?? "localhost";
+if (!process.env.APP_ORIGIN && (process.env.FRONTEND_PORT || !apiEnv.APP_ORIGIN))
+  apiEnv.APP_ORIGIN = `http://${frontHost}:${frontPort}`;
 // The browser build receives no DATABASE_URL or session secret from the env files.
 const frontendEnv = {
   ...process.env,
@@ -32,7 +34,7 @@ const frontend = spawn(
     "node_modules/vite/bin/vite.js",
     ...(dev ? [] : ["preview"]),
     "--host",
-    "127.0.0.1",
+    frontHost,
     "--port",
     frontPort,
     "--strictPort",

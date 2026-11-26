@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 const base = process.env.SMOKE_API_BASE ?? "http://127.0.0.1:3001/api/v1";
 const origin = process.env.SMOKE_ORIGIN ?? "http://localhost:5173";
 const statePath =
-  process.env.SMOKE_STATE_FILE ?? "/private/tmp/dinsat-neon-smoke-state.json";
+  process.env.SMOKE_STATE_FILE ?? join(tmpdir(), "dinsat-neon-smoke-state.json");
 class Client {
   constructor(saved = {}) {
     this.cookies = { ...(saved.cookies ?? {}) };
